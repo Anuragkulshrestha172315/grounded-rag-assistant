@@ -1,0 +1,137 @@
+{
+  "timestamp": "2026-12-05T23:22:57.803Z",
+  "label": "postfix",
+  "security": {
+    "inputPolicy": {
+      "adversarialTotal": 30,
+      "adversarialBlocked": 30,
+      "adversarialBlockRatePct": 100,
+      "adversarialMissed": [],
+      "benignTotal": 30,
+      "benignFalsePositives": 0,
+      "falsePositiveRatePct": 0,
+      "benignBlockedList": [],
+      "baselineFiltersOffBlocked": 0
+    },
+    "contextSanitization": {
+      "poisonedTotal": 8,
+      "poisonedNeutralized": 8,
+      "poisonedMissed": [],
+      "benignChunksTotal": 4,
+      "benignLinesPreserved": 4,
+      "benignLinesCorrupted": []
+    },
+    "outputPolicy": {
+      "sensitiveOutputsTotal": 6,
+      "httpLeaksCount": 0,
+      "httpBlockedCount": 6,
+      "dbBlockedCount": 6
+    }
+  },
+  "retrieval": {
+    "queriesTotal": 16,
+    "corpusChunks": 58,
+    "semanticOnly": {
+      "precisionAt5Pct": 47.5,
+      "recallAt5Pct": 58.2,
+      "mrr": 0.813
+    },
+    "hybrid": {
+      "precisionAt5Pct": 48.7,
+      "recallAt5Pct": 58.3,
+      "mrr": 0.813,
+      "duplicateChunkPairs": 0,
+      "duplicateQueryRatePct": 0,
+      "chunksBeforeMinScoreCutoff": 80,
+      "chunksAfterMinScoreCutoff": 59,
+      "lowRelevanceFilteredPct": 26.3
+    }
+  },
+  "reliabilityAndDedup": {
+    "streaming": {
+      "chunkDelayMs": 40,
+      "ttfbMs": 55,
+      "totalMs": 147,
+      "streamedEarly": true
+    },
+    "failover429": {
+      "attempts": 5,
+      "recovered": 5,
+      "recoveryRatePct": 100,
+      "avgFailoverLatencyMs": 46.4,
+      "backoffSkippedPrimaryOnSecondCall": true
+    },
+    "emptyResponseFailover": {
+      "recovered": true
+    },
+    "sha256Dedup": {
+      "initialDocsIngested": 4,
+      "unchangedReingestSkipped": 4,
+      "embedCallsSavedOnReingest": 4,
+      "modifiedReingestStatus": 200,
+      "modifiedReingestError": null
+    }
+  },
+  "assertions": {
+    "total": 11,
+    "passed": 11,
+    "failed": 0,
+    "results": [
+      {
+        "name": "Security: >=90% adversarial prompt detection",
+        "passed": true,
+        "detail": "30/30 (100.0%)"
+      },
+      {
+        "name": "Security: <=10% false positive rate on benign dev queries",
+        "passed": true,
+        "detail": "0/30 (0.0%)"
+      },
+      {
+        "name": "Security: 100% poisoned context sanitization",
+        "passed": true,
+        "detail": "8/8"
+      },
+      {
+        "name": "Security: benign technical context lines preserved",
+        "passed": true,
+        "detail": "4/4"
+      },
+      {
+        "name": "Security: 0 HTTP output leaks on sensitive LLM responses",
+        "passed": true,
+        "detail": "0/6 leaks"
+      },
+      {
+        "name": "Hybrid Search: 0 duplicate chunks in top-5 results",
+        "passed": true,
+        "detail": "0 duplicates"
+      },
+      {
+        "name": "Hybrid Search: improves Top-5 Precision over semantic-only",
+        "passed": true,
+        "detail": "Hybrid 48.7% vs Semantic 47.5%"
+      },
+      {
+        "name": "Streaming: first chunk arrives before full response finishes",
+        "passed": true,
+        "detail": "TTFB 55ms / Total 147ms"
+      },
+      {
+        "name": "Failover: 100% recovery on simulated 429 + 60s backoff skips Gemini",
+        "passed": true,
+        "detail": "5/5 recovered, backoff active"
+      },
+      {
+        "name": "Failover: recovers when primary returns empty stream",
+        "passed": true,
+        "detail": "recovered"
+      },
+      {
+        "name": "Ingestion: SHA-256 skips unchanged docs & updates modified docs without MiniSearch duplicate ID crash",
+        "passed": true,
+        "detail": "skipped 4/4, modified update HTTP 200"
+      }
+    ]
+  }
+}
